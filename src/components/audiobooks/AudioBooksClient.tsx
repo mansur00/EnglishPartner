@@ -250,16 +250,23 @@ export function AudioBooksClient() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-brand-50 to-accent/50 dark:from-brand-950 dark:to-muted flex flex-col items-center justify-center gap-2 p-4">
-                          <div className="size-12 rounded-pill bg-card border border-border flex items-center justify-center text-primary shadow-2xs">
-                            <HugeiconsIcon
-                              icon={item.kind === "audio_only" ? HeadphonesIcon : BookOpen01Icon}
-                              size={24}
-                            />
+                        <div className="w-full h-full bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-primary-foreground flex flex-col justify-between p-4">
+                          <div className="flex items-center justify-end">
+                            <div className="size-8 rounded-control bg-band-panel border border-band-panel-border flex items-center justify-center">
+                              <HugeiconsIcon
+                                icon={item.kind === "audio_only" ? HeadphonesIcon : BookOpen01Icon}
+                                size={16}
+                              />
+                            </div>
                           </div>
-                          <span className="text-chip text-muted-foreground truncate max-w-full">
-                            {item.category}
-                          </span>
+                          <div className="space-y-1 text-left">
+                            <span className="text-chip opacity-90 block truncate">
+                              {item.category}
+                            </span>
+                            <p className="text-label line-clamp-2 leading-snug">
+                              {isBn && item.titleBn ? item.titleBn : item.title}
+                            </p>
+                          </div>
                         </div>
                       )}
 

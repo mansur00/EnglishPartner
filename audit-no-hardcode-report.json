@@ -372,7 +372,7 @@
       ]
     },
     {
-      "detail": "ClassName repeated 13 times",
+      "detail": "ClassName repeated 14 times",
       "className": "text-chip uppercase tracking-wider text-muted-foreground",
       "files": [
         "src/components/audiobooks/AudioBookReaderClient.tsx",
@@ -501,13 +501,6 @@
       ]
     },
     {
-      "detail": "ClassName repeated 3 times",
-      "className": "p-5 sm:p-6 bg-card border border-border space-y-3",
-      "files": [
-        "src/components/grammar/GrammarStageLessonClient.tsx"
-      ]
-    },
-    {
       "detail": "ClassName repeated 5 times",
       "className": "p-4 sm:p-6 bg-card border border-border rounded-card space-y-4 shadow-xs",
       "files": [
@@ -562,6 +555,14 @@
         "src/components/practice/HideSpeakerPractice.tsx",
         "src/components/practice/PersonalizedPracticeCard.tsx",
         "src/components/practice/SentenceBuilderCard.tsx",
+        "src/components/quiz/QuizRunner.tsx"
+      ]
+    },
+    {
+      "detail": "ClassName repeated 3 times",
+      "className": "h-2 w-full rounded-pill bg-muted overflow-hidden",
+      "files": [
+        "src/components/practice/PersonalizedPracticeCard.tsx",
         "src/components/quiz/QuizRunner.tsx"
       ]
     },

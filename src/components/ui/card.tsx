@@ -8,13 +8,18 @@ function Card({
   ...props
 }: React.ComponentProps<"div"> & {
   size?: "default" | "sm";
-  variant?: "default" | "warm" | "muted" | "bordered";
+  variant?: "default" | "warm" | "muted" | "bordered" | "action" | "selected" | "locked" | "completed" | "current";
 }) {
   const variantStyles = {
-    default: "bg-card text-card-foreground shadow-card",
-    warm: "bg-card text-card-foreground shadow-card",
+    default: "bg-card border border-border text-card-foreground shadow-card",
+    warm: "bg-card border border-border text-card-foreground shadow-card",
     muted: "bg-muted/70 text-card-foreground",
     bordered: "bg-transparent border border-border text-card-foreground shadow-none",
+    action: "bg-brand-50 dark:bg-card border border-primary/20 border-l-4 border-l-primary text-card-foreground shadow-card",
+    selected: "bg-brand-50 dark:bg-card border-2 border-primary text-card-foreground shadow-card",
+    locked: "bg-muted border border-dashed border-border text-muted-foreground shadow-none",
+    completed: "bg-card border border-border border-l-4 border-l-status-success text-card-foreground shadow-card",
+    current: "bg-card border border-border border-l-4 border-l-sun-500 text-card-foreground shadow-card",
   };
 
   return (

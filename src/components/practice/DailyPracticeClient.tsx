@@ -56,6 +56,7 @@ export function DailyPracticeClient() {
   const [challengeState, setChallengeState] = useState<Challenge90State>(
     DEFAULT_CHALLENGE_90_STATE
   );
+  const [planDetailsOpen, setPlanDetailsOpen] = useState(true);
 
   const formattedDate = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-US", {
     weekday: "long",
@@ -255,33 +256,51 @@ export function DailyPracticeClient() {
 
   const continueLearningSidebar = (
     <>
-      {/* AI Coach Insight & 90-Day Snapshot */}
-      <div className="rounded-card bg-muted/40 border border-border p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <Badge variant="success" size="sm">
-            {locale === "bn" ? "AI কোচ ইনসাইট" : "AI Coach Insight"}
-          </Badge>
-          <span className="text-chip font-mono text-muted-foreground">
-            Day {challengeState.currentDay}/90
-          </span>
-        </div>
-        <p className="text-meta text-foreground leading-snug">
-          {translationLocale === "bn"
-            ? challengeState.enrolled
-              ? `${challengePhase.titleBn} — আজকের স্পোকেন প্র্যাকটিসে ${topWeakArea ? topWeakArea.labelBn : "বাক্য গঠন"} উন্নত করতে AI পার্টনারের সাথে কথা বলুন।`
-              : "৯০-দিনের স্পোকেন ইংলিশ চ্যালেঞ্জ শুরু করলে আপনার স্পিকিং অগ্রগতি অনুযায়ী প্রতিদিন কাস্টম প্ল্যান পাবেন।"
-            : translationLocale !== "none" && sidebarTranslations[coachTextEn]
-              ? sidebarTranslations[coachTextEn]
-              : coachTextEn}
-        </p>
-        <Link
-          href="/roleplay"
-          className="inline-flex items-center gap-1 text-chip text-primary hover:underline"
+      {/* Unified Collapsible "Today's Plan Details" Panel */}
+      <div className="rounded-card bg-card border border-border p-4 space-y-3">
+        <button
+          type="button"
+          onClick={() => setPlanDetailsOpen((prev) => !prev)}
+          aria-expanded={planDetailsOpen}
+          className="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
         >
-          <span>{locale === "bn" ? "AI Roleplay খুলুন" : "Open AI Roleplay"}</span>
-          <HugeiconsIcon icon={ArrowRight01Icon} size={12} />
-        </Link>
-      </div>
+          <span className="text-chip uppercase tracking-wider text-muted-foreground">
+            {locale === "bn" ? "আজকের প্ল্যান বিস্তারিত" : "Today's Plan Details"}
+          </span>
+          <span className="text-chip text-primary">
+            {planDetailsOpen ? (locale === "bn" ? "লুকান" : "Hide") : (locale === "bn" ? "দেখুন" : "Show")}
+          </span>
+        </button>
+
+        {planDetailsOpen && (
+          <div className="space-y-4 pt-1 border-t border-border/60">
+            {/* AI Coach Insight & 90-Day Snapshot */}
+            <div className="rounded-panel bg-muted/40 border border-border/60 p-3.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <Badge variant="success" size="sm">
+                  {locale === "bn" ? "AI কোচ ইনসাইট" : "AI Coach Insight"}
+                </Badge>
+                <span className="text-chip font-mono text-muted-foreground">
+                  Day {challengeState.currentDay}/90
+                </span>
+              </div>
+              <p className="text-meta text-foreground leading-snug">
+                {translationLocale === "bn"
+                  ? challengeState.enrolled
+                    ? `${challengePhase.titleBn} — আজকের স্পোকেন প্র্যাকটিসে ${topWeakArea ? topWeakArea.labelBn : "বাক্য গঠন"} উন্নত করতে AI পার্টনারের সাথে কথা বলুন।`
+                    : "৯০-দিনের স্পোকেন ইংলিশ চ্যালেঞ্জ শুরু করলে আপনার স্পিকিং অগ্রগতি অনুযায়ী প্রতিদিন কাস্টম প্ল্যান পাবেন।"
+                  : translationLocale !== "none" && sidebarTranslations[coachTextEn]
+                    ? sidebarTranslations[coachTextEn]
+                    : coachTextEn}
+              </p>
+              <Link
+                href="/roleplay"
+                className="inline-flex items-center gap-1 text-chip text-primary hover:underline"
+              >
+                <span>{locale === "bn" ? "AI Roleplay খুলুন" : "Open AI Roleplay"}</span>
+                <HugeiconsIcon icon={ArrowRight01Icon} size={12} />
+              </Link>
+            </div>
 
       {/* Next Recommended Lesson */}
       <div className="rounded-card bg-primary/10 border border-primary/25 p-4 space-y-2.5">
@@ -310,37 +329,40 @@ export function DailyPracticeClient() {
         </Link>
       </div>
 
-      {/* Today's Daily Plan */}
-      <div className="space-y-2">
-        <h2 className="text-chip uppercase tracking-wider text-muted-foreground">
-          {locale === "bn" ? "আজকের ডেইলি প্ল্যান" : "Today's Daily Plan"}
-        </h2>
-        <div className="space-y-2">
-          {planSteps.map((step) => (
-            <Link
-              key={step.id}
-              href={step.href}
-              className="flex items-start gap-2.5 p-3 rounded-panel bg-muted/40 border border-border/60 hover:border-primary/40 transition-colors"
-            >
-              <HugeiconsIcon
-                icon={CheckmarkCircle02Icon}
-                size={16}
-                className={cn(
-                  "mt-0.5 shrink-0",
-                  step.completed ? "text-status-success-ink" : "text-muted-foreground"
-                )}
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-label text-foreground leading-snug">
-                  {locale === "bn" ? step.titleBn : step.titleEn}
-                </p>
-                <p className="text-chip text-muted-foreground mt-0.5">
-                  {step.tag} · ~{step.durationMin} min
-                </p>
+            {/* Today's Daily Plan */}
+            <div className="space-y-2">
+              <h2 className="text-chip uppercase tracking-wider text-muted-foreground">
+                {locale === "bn" ? "আজকের ডেইলি প্ল্যান" : "Today's Daily Plan"}
+              </h2>
+              <div className="space-y-2">
+                {planSteps.map((step) => (
+                  <Link
+                    key={step.id}
+                    href={step.href}
+                    className="flex items-start gap-2.5 p-3 rounded-panel bg-muted/40 border border-border/60 hover:border-primary/40 transition-colors"
+                  >
+                    <HugeiconsIcon
+                      icon={CheckmarkCircle02Icon}
+                      size={16}
+                      className={cn(
+                        "mt-0.5 shrink-0",
+                        step.completed ? "text-status-success-ink" : "text-muted-foreground"
+                      )}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-label text-foreground leading-snug">
+                        {locale === "bn" ? step.titleBn : step.titleEn}
+                      </p>
+                      <p className="text-chip text-muted-foreground mt-0.5">
+                        {step.tag} · ~{step.durationMin} min
+                      </p>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
-          ))}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <h2 className="text-chip uppercase tracking-wider text-muted-foreground pt-1">

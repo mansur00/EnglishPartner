@@ -165,7 +165,7 @@ export function Sidebar() {
                 className={cn(
                   "flex items-center gap-3 h-control-md px-3 text-label rounded-control transition-all duration-fast btn-press",
                   item.active
-                    ? "bg-primary/10 text-primary dark:bg-primary/20"
+                    ? "bg-brand-50 text-brand-900 border-l-3 border-l-primary dark:bg-primary/20 dark:text-primary"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >

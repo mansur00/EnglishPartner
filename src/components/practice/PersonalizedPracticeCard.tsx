@@ -601,19 +601,58 @@ export function PersonalizedPracticeCard({
           </Button>
         </div>
 
-        {/* 90-Day Overall Bar */}
-        <div className="space-y-1">
+        {/* 3-Segment 90-Day Phase Timeline */}
+        <div className="space-y-1.5">
           <div className="flex items-center justify-between text-chip text-muted-foreground">
             <span>
               {challengeState.completedDays.length} / 90 {isBn ? "দিন সম্পন্ন" : "days completed"}
             </span>
             <span className="font-mono">{completionPct}%</span>
           </div>
-          <div className="h-1.5 w-full rounded-pill bg-muted overflow-hidden">
-            <div
-              className="h-full bg-primary transition-all"
-              style={{ width: `${Math.max(2, completionPct)}%` }}
-            />
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              { label: "Days 1–30", start: 1, end: 30 },
+              { label: "Days 31–60", start: 31, end: 60 },
+              { label: "Days 61–90", start: 61, end: 90 },
+            ].map((seg) => {
+              const isCurrentSeg =
+                challengeState.currentDay >= seg.start && challengeState.currentDay <= seg.end;
+              const isPastSeg = challengeState.currentDay > seg.end;
+              return (
+                <div key={seg.label} className="space-y-1">
+                  <div className="h-2 w-full rounded-pill bg-muted overflow-hidden">
+                    <div
+                      className={cn(
+                        "h-full transition-all",
+                        isPastSeg
+                          ? "w-full bg-primary"
+                          : isCurrentSeg
+                            ? "bg-primary"
+                            : "w-0"
+                      )}
+                      style={
+                        isCurrentSeg
+                          ? {
+                              width: `${Math.max(
+                                8,
+                                Math.round(((challengeState.currentDay - seg.start + 1) / 30) * 100)
+                              )}%`,
+                            }
+                          : undefined
+                      }
+                    />
+                  </div>
+                  <span
+                    className={cn(
+                      "block text-chip",
+                      isCurrentSeg ? "text-primary" : "text-muted-foreground"
+                    )}
+                  >
+                    {seg.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 

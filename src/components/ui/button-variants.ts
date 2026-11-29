@@ -10,9 +10,9 @@ export const buttonVariants = cva(
         secondary:
           "bg-brand-50 text-brand-800 border-0 hover:bg-brand-100 active:bg-brand-200 dark:bg-muted dark:text-foreground dark:hover:bg-muted/80 font-semibold",
         outline:
-          "border border-border bg-transparent text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-border dark:bg-transparent dark:hover:bg-muted/50",
+          "border border-border bg-transparent text-brand-900 hover:bg-brand-50 aria-expanded:bg-brand-50 dark:border-border dark:text-primary dark:hover:bg-muted/50",
         ghost:
-          "border-0 bg-transparent hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "border-0 bg-transparent text-brand-900 hover:bg-brand-50 dark:text-primary dark:hover:bg-muted/50",
         destructive:
           "bg-destructive text-destructive-foreground border-0 hover:bg-destructive/90 shadow-xs",
         success:

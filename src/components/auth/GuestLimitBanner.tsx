@@ -24,20 +24,21 @@ export function GuestLimitBanner({
   const isBn = locale === "bn";
 
   return (
-    <Card className="p-4 sm:p-5 bg-primary/10 border border-primary/25 rounded-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div className="space-y-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="brand" size="sm">
-            {isBn ? `গেস্ট প্রিভিউ (${previewPercent}%)` : `Guest Preview (${previewPercent}%)`}
-          </Badge>
-          {featureName && (
-            <span className="text-chip text-foreground">{featureName}</span>
-          )}
-        </div>
+    <Card
+      role="status"
+      className="p-3.5 sm:px-5 sm:py-4 bg-brand-50 dark:bg-accent border-0 border-l-4 border-l-primary rounded-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+        <Badge variant="outline" size="sm" className="bg-card text-primary border-primary shrink-0">
+          {isBn ? `গেস্ট প্রিভিউ (${previewPercent}%)` : `Guest Preview (${previewPercent}%)`}
+        </Badge>
+        {featureName && (
+          <span className="text-label text-foreground truncate">{featureName}</span>
+        )}
         <p className="text-meta text-foreground">
           {isBn
-            ? `গেস্ট মোডে আপনি ${previewPercent}% ফিচার ট্রাই করতে পারবেন এবং রিলোড দিলে সেশন রিসেট হবে। সম্পূর্ণ অ্যাক্সেস ও প্রোগ্রেস সেভ করতে লগইন করুন।`
-            : `In Guest mode you can preview ${previewPercent}% of this feature with no saved progress (resets on reload). Log in to unlock 100% and save your progress.`}
+            ? "১০০% আনলক করতে ও প্রোগ্রেস সেভ করতে লগইন করুন।"
+            : "Log in to unlock 100% and save your progress."}
         </p>
       </div>
 

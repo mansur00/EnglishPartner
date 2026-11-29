@@ -318,15 +318,15 @@ export function GrammarStageLessonClient({ stage, lessons }: GrammarStageLessonC
         {/* ================= TAB 1: DETAILED RULES, SUB-TYPES, WORD BANK & EXAMPLES ================= */}
         {activeTab === "learn" && (
           <div className="space-y-6">
-            {/* Overview Rule (in user's translate language) */}
-            <Card className="p-5 sm:p-6 bg-card border border-border space-y-3">
+            {/* Overview Rule (Key Idea card, constrained to 68ch reading width) */}
+            <Card variant="action" className="p-5 sm:p-6 space-y-3">
               <div className="flex items-center gap-2">
                 <Tag variant="brand" size="sm">
-                  Overview Rule
+                  Key Idea · Overview Rule
                 </Tag>
               </div>
               <div
-                className="p-4 rounded-panel bg-muted"
+                className="max-w-prose-reading"
                 dir={isRtlLanguage(ruleLocale) ? "rtl" : "ltr"}
               >
                 <p
@@ -357,7 +357,7 @@ export function GrammarStageLessonClient({ stage, lessons }: GrammarStageLessonC
                     <h3 className="text-lead text-foreground">{sub.name}</h3>
                     <p
                       className={cn(
-                        "text-body text-foreground",
+                        "text-body text-foreground max-w-prose-reading",
                         ruleLocale === "bn" && "text-bangla"
                       )}
                       dir={isRtlLanguage(ruleLocale) ? "rtl" : "ltr"}

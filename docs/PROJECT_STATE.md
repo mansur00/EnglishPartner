@@ -2224,6 +2224,11 @@ Entry format:
 ### 2026-11-27, Spell Master Colored Reliability Text Pills (`SpellMasterClient.tsx`)
 - Replaced emoji circles (`🟢`, `🟡`, `🔴`) on rule reliability indicators with semantic colored `Badge` text pills (`success` green for `High`, `warning` orange for `Medium`, `error` red for `Low`) across the legend, dropdown, rule title cards, right sidebar, and test feedback.
 
+### 2026-11-30, UX/UI Redesign System & Component Spec Alignment
+- Updated `src/app/globals.css` color & contrast tokens (`#FFFDF8` warm paper canvas, `#1B6B3A` / `#2E8B57` brand green, `#F5A623` / `#3D2A00` accent CTA, `#4B5563` WCAG AA meta text, `#0F1A14` / `#16241C` dark mode, CEFR badge tokens, and `max-w-prose-reading` 68ch reading-width utility) while keeping `.rainbow-border` frozen and max font-weight 600.
+- Updated `src/components/ui/card.tsx` with semantic `action`, `selected`, `locked`, `completed`, and `current` variants, `src/components/ui/button-variants.ts` with `#1B6B3A` outline/ghost contrast, `src/components/shared/HeroBand.tsx`, and `src/components/auth/GuestLimitBanner.tsx` to a single-line compact left-bordered banner.
+- Updated `Sidebar.tsx` (3px active left indicator), `DailyPracticeClient.tsx` (unified collapsible "Today's Plan Details" panel), `PersonalizedPracticeCard.tsx` (3-segment `Days 1–30 / 31–60 / 61–90` phase timeline), `GrammarStageLessonClient.tsx` (`Key Idea` action card + 68ch `max-w-prose-reading` text constraint), and `AudioBooksClient.tsx` (editorial gradient book covers).
+
 ### 2026-11-28, Systematic Translation Language Audit & Hardcoded Bangla Removal
 - Fixed `useLiveTranslations` (`src/lib/i18n/use-live-translation.ts`) to clear stale previous-language entries when `targetLang` switches.
 - Fixed `DailyPracticeClient.tsx` & `PersonalizedPracticeCard.tsx` so `translationLocale === "bn"` renders Bangla insights/objectives even when System Language `locale === "en"`, and non-Bangla `translationLocale` uses `useLiveTranslations`.
