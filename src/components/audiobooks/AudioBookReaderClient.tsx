@@ -467,7 +467,7 @@ export function AudioBookReaderClient({ bookId }: AudioBookReaderClientProps) {
   return (
     <div className="w-full lg:pr-80 xl:pr-96">
       {/* ================= MIDDLE CONTENT AREA ================= */}
-      <div className="max-w-reading mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 space-y-6">
+      <div className="w-full px-4 sm:px-6 lg:px-9 py-6 sm:py-8 space-y-6">
         {/* Back Link & Header */}
         <div className="space-y-3">
           <Link href="/audiobooks">
