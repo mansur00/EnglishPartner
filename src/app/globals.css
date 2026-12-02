@@ -8,15 +8,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* App Base Styles & Subtle Page Gradient (Section 1.5) */
+/* App Base Styles (Tonal Surface System - Level 0 Page Canvas) */
 html,
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(circle at 8% 0%, #EFE0FF 0, transparent 38%),
-    radial-gradient(circle at 92% 8%, #FFF3C4 0, transparent 32%),
-    var(--background);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -27,9 +22,7 @@ body {
 
 .dark html,
 .dark body {
-  background-image:
-    radial-gradient(circle at 8% 0%, #2A1745 0, transparent 40%),
-    var(--background);
+  background-color: var(--background);
 }
 
 /* Reduced motion support */
@@ -128,6 +121,16 @@ body {
   --color-brand-200: var(--brand-200);
   --color-brand-100: var(--brand-100);
   --color-brand-50:  var(--brand-50);
+
+  /* Tonal Surface Ladder Inline Mapping */
+  --color-surface-page: var(--surface-page);
+  --color-surface-card: var(--surface-card);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-tint-green: var(--surface-tint-green);
+  --color-surface-tint-accent: var(--surface-tint-accent);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-locked: var(--surface-locked);
+  --color-surface-error: var(--surface-error);
 
   /* Topic Themes Inline Mapping */
   --color-topic-surface: var(--topic-surface);
@@ -536,7 +539,17 @@ body {
 :root {
   color-scheme: light;
 
-  /* Primary Green Ramp (base #1B6B3A / #2E8B57 per Redesign Spec) */
+  /* Tonal Surface Ladder (Light - No Border, No Shadow) */
+  --surface-page: #F4F1EA;
+  --surface-card: #FFFFFF;
+  --surface-sunken: #EEF6F0;
+  --surface-tint-green: #E3F1E8;
+  --surface-tint-accent: #FFF3DC;
+  --surface-selected: #D7EEDF;
+  --surface-locked: #F0EEE8;
+  --surface-error: #FBE9E7;
+
+  /* Primary Green Ramp (base #1B6B3A) */
   --brand-950: #3D2A00;
   --brand-900: #1B6B3A;
   --brand-800: #1E7541;
@@ -546,27 +559,27 @@ body {
   --brand-400: #5BB581;
   --brand-300: #87CC9E;
   --brand-200: #B6E1C5;
-  --brand-100: #D7F0DF;
-  --brand-50:  #E8F5EC;
+  --brand-100: #D7EEDF;
+  --brand-50:  #E3F1E8;
 
-  /* Secondary Amber Ramp (base #F5A623 per Redesign Spec) */
+  /* Secondary Amber Ramp (base #F5A623) */
   --sun-700: #9A5B00;
   --sun-600: #E08E0B;
   --sun-500: #F5A623;
   --sun-400: #E08E0B;
   --sun-300: #FCD383;
   --sun-200: #FDE7B8;
-  --sun-100: #FFF6E5;
+  --sun-100: #FFF3DC;
 
-  /* Neutrals (Warm Paper Canvas #FFFDF8, WCAG AA verified) */
-  --background: #FFFDF8;
+  /* Neutrals (Tonal Surface Level 0 #F4F1EA) */
+  --background: #F4F1EA;
   --card: #FFFFFF;
   --foreground: #1F2A24;
-  --muted: #F3F4F6;
+  --muted: #EEF6F0;
   --muted-foreground: #4B5563;
   --border: #E5E7EB;
-  --input: #D1D5DB;
-  --selection-bg: #FFF6E5;
+  --input: #4B5563;
+  --selection-bg: #FFF3DC;
   --success: #15803D;
   --warning: #9A5B00;
   --destructive: #B42318;
@@ -637,8 +650,8 @@ body {
   --tile-size: 3rem;
   --segment-h: 0.5rem;
 
-  /* Elevation & Motion */
-  --shadow-card: 0 1px 2px rgba(16, 24, 20, 0.04), 0 2px 8px rgba(16, 24, 20, 0.04);
+  /* Elevation & Motion (Tonal System: no shadow) */
+  --shadow-card: none;
   --dur-fast: 150ms;
   --dur-base: 220ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -711,11 +724,21 @@ body {
 .dark {
   color-scheme: dark;
 
-  /* Deep Forest-Black Neutrals (Dark - Component Spec §6) */
+  /* Tonal Surface Ladder (Dark - Section 6) */
+  --surface-page: #0F1A14;
+  --surface-card: #16241C;
+  --surface-sunken: #1C2E24;
+  --surface-tint-green: #1F3A2B;
+  --surface-tint-accent: #3A2C12;
+  --surface-selected: #245038;
+  --surface-locked: #1A251F;
+  --surface-error: #3A1F1F;
+
+  /* Deep Forest-Black Neutrals (Dark) */
   --background: #0F1A14;
   --card: #16241C;
   --foreground: #F2F7F3;
-  --muted: #1E2E25;
+  --muted: #1C2E24;
   --muted-foreground: #A9BBAF;
   --border: #2A3B31;
   --input: #4A5F52;

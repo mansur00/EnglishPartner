@@ -116,7 +116,7 @@ export function Header({ user: initialUser }: HeaderProps = {}) {
   ].filter((item) => !item.featureKey || isEnabled(item.featureKey));
 
   return (
-    <header suppressHydrationWarning className="sticky top-0 z-header flex h-header w-full items-center justify-between gap-2 border-b border-border bg-card/90 backdrop-blur px-3 sm:px-4 md:px-6">
+    <header suppressHydrationWarning className="sticky top-0 z-header flex h-header w-full items-center justify-between gap-2 bg-surface-card px-3 sm:px-4 md:px-6">
       {/* Brand & Mobile Hamburger */}
       <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
         {/* Mobile Hamburger Drawer Trigger */}

@@ -130,7 +130,7 @@ export function Sidebar() {
   ];
 
   return (
-    <aside suppressHydrationWarning className="hidden md:flex w-sidebar flex-col border-r border-border bg-card p-4 space-y-6 shrink-0 sticky top-header h-below-header overflow-y-auto z-sidebar">
+    <aside suppressHydrationWarning className="hidden md:flex w-sidebar flex-col bg-surface-card p-4 space-y-6 shrink-0 sticky top-header h-below-header overflow-y-auto z-sidebar">
       <div className="space-y-1.5">
         <span className="px-3 text-chip uppercase tracking-wider text-muted-foreground">
           {t("nav.menu", locale)}
@@ -165,8 +165,8 @@ export function Sidebar() {
                 className={cn(
                   "flex items-center gap-3 h-control-md px-3 text-label rounded-control transition-all duration-fast btn-press",
                   item.active
-                    ? "bg-brand-50 text-brand-900 border-l-3 border-l-primary dark:bg-primary/20 dark:text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-surface-tint-green text-primary"
+                    : "text-foreground hover:bg-surface-sunken"
                 )}
               >
                 <HugeiconsIcon
@@ -181,8 +181,8 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="pt-4 border-t border-border mt-auto mb-6">
-        <div className="p-4 bg-muted/60 rounded-panel space-y-1">
+      <div className="pt-4 mt-auto mb-6">
+        <div className="p-4 bg-surface-sunken rounded-panel space-y-1">
           <p className="text-meta font-heading text-foreground">
             Active Learning Path
           </p>

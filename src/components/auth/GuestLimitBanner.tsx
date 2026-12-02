@@ -26,10 +26,10 @@ export function GuestLimitBanner({
   return (
     <Card
       role="status"
-      className="p-3.5 sm:px-5 sm:py-4 bg-brand-50 dark:bg-accent border-0 border-l-4 border-l-primary rounded-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      className="p-3.5 sm:px-5 sm:py-4 bg-surface-tint-green border-0 shadow-none rounded-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
     >
       <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-        <Badge variant="outline" size="sm" className="bg-card text-primary border-primary shrink-0">
+        <Badge variant="default" size="sm" className="shrink-0">
           {isBn ? `গেস্ট প্রিভিউ (${previewPercent}%)` : `Guest Preview (${previewPercent}%)`}
         </Badge>
         {featureName && (

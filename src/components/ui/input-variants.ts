@@ -8,7 +8,7 @@ export const inputVariants = cva(
         outline:
           "border border-input bg-transparent text-foreground dark:bg-transparent disabled:bg-muted/30 outline-none focus:outline-none focus-visible:outline-none shadow-xs focus:shadow-none ring-0 focus:ring-0",
         filled:
-          "border border-transparent bg-muted/60 hover:bg-muted focus-visible:bg-card disabled:bg-muted/30 focus:outline-none focus-visible:outline-none",
+          "border-0 border-b-2 border-primary/40 bg-muted/60 hover:bg-surface-tint-green hover:border-primary focus-visible:bg-surface-card focus-visible:border-primary disabled:bg-surface-locked disabled:border-transparent focus:outline-none focus-visible:outline-none",
         ghost:
           "border-0 bg-transparent hover:bg-transparent focus-visible:bg-transparent outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 disabled:bg-transparent",
       },

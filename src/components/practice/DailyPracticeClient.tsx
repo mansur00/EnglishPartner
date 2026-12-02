@@ -256,8 +256,8 @@ export function DailyPracticeClient() {
 
   const continueLearningSidebar = (
     <>
-      {/* Unified Collapsible "Today's Plan Details" Panel */}
-      <div className="rounded-card bg-card border border-border p-4 space-y-3">
+      {/* Unified Collapsible "Today's Plan Details" Panel (Level 2 Sunken) */}
+      <div className="rounded-card bg-surface-sunken p-4 space-y-3">
         <button
           type="button"
           onClick={() => setPlanDetailsOpen((prev) => !prev)}
@@ -273,9 +273,9 @@ export function DailyPracticeClient() {
         </button>
 
         {planDetailsOpen && (
-          <div className="space-y-4 pt-1 border-t border-border/60">
+          <div className="space-y-3 pt-1">
             {/* AI Coach Insight & 90-Day Snapshot */}
-            <div className="rounded-panel bg-muted/40 border border-border/60 p-3.5 space-y-2">
+            <div className="rounded-panel bg-surface-card p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="success" size="sm">
                   {locale === "bn" ? "AI কোচ ইনসাইট" : "AI Coach Insight"}
@@ -339,7 +339,7 @@ export function DailyPracticeClient() {
                   <Link
                     key={step.id}
                     href={step.href}
-                    className="flex items-start gap-2.5 p-3 rounded-panel bg-muted/40 border border-border/60 hover:border-primary/40 transition-colors"
+                    className="flex items-start gap-2.5 p-3 rounded-panel bg-surface-card hover:bg-surface-tint-green transition-colors"
                   >
                     <HugeiconsIcon
                       icon={CheckmarkCircle02Icon}

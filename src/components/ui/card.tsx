@@ -11,15 +11,15 @@ function Card({
   variant?: "default" | "warm" | "muted" | "bordered" | "action" | "selected" | "locked" | "completed" | "current";
 }) {
   const variantStyles = {
-    default: "bg-card border border-border text-card-foreground shadow-card",
-    warm: "bg-card border border-border text-card-foreground shadow-card",
-    muted: "bg-muted/70 text-card-foreground",
+    default: "bg-surface-card text-card-foreground border-0 shadow-none",
+    warm: "bg-surface-card text-card-foreground border-0 shadow-none",
+    muted: "bg-surface-sunken text-card-foreground border-0 shadow-none",
     bordered: "bg-transparent border border-border text-card-foreground shadow-none",
-    action: "bg-brand-50 dark:bg-card border border-primary/20 border-l-4 border-l-primary text-card-foreground shadow-card",
-    selected: "bg-brand-50 dark:bg-card border-2 border-primary text-card-foreground shadow-card",
-    locked: "bg-muted border border-dashed border-border text-muted-foreground shadow-none",
-    completed: "bg-card border border-border border-l-4 border-l-status-success text-card-foreground shadow-card",
-    current: "bg-card border border-border border-l-4 border-l-sun-500 text-card-foreground shadow-card",
+    action: "bg-surface-tint-green text-card-foreground border-0 shadow-none",
+    selected: "bg-surface-selected text-card-foreground border-0 shadow-none",
+    locked: "bg-surface-locked text-muted-foreground border-0 shadow-none",
+    completed: "bg-surface-card text-card-foreground border-0 shadow-none",
+    current: "bg-surface-tint-accent text-card-foreground border-0 shadow-none",
   };
 
   return (

@@ -6,25 +6,25 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border-0 hover:bg-primary/90 active:bg-primary/80 shadow-xs font-semibold",
+          "bg-primary text-primary-foreground border-0 hover:bg-primary/90 active:bg-primary/80 font-semibold",
         secondary:
-          "bg-brand-50 text-brand-800 border-0 hover:bg-brand-100 active:bg-brand-200 dark:bg-muted dark:text-foreground dark:hover:bg-muted/80 font-semibold",
+          "bg-brand-50 text-primary border-0 hover:bg-brand-100 active:bg-brand-100 font-semibold",
         outline:
-          "border border-border bg-transparent text-brand-900 hover:bg-brand-50 aria-expanded:bg-brand-50 dark:border-border dark:text-primary dark:hover:bg-muted/50",
+          "border border-border bg-transparent text-brand-900 hover:bg-surface-sunken aria-expanded:bg-surface-sunken dark:border-border dark:text-primary dark:hover:bg-surface-sunken",
         ghost:
-          "border-0 bg-transparent text-brand-900 hover:bg-brand-50 dark:text-primary dark:hover:bg-muted/50",
+          "border-0 bg-transparent text-primary hover:bg-muted aria-expanded:bg-muted",
         destructive:
-          "bg-destructive text-destructive-foreground border-0 hover:bg-destructive/90 shadow-xs",
+          "bg-destructive text-destructive-foreground border-0 hover:bg-destructive/90",
         success:
           "bg-status-success-bg text-status-success-ink border-0 hover:opacity-90 font-semibold",
         warning:
           "bg-status-warning-bg text-status-warning-ink border-0 hover:opacity-90 font-semibold",
         link: "border-0 bg-transparent text-primary underline-offset-4 hover:underline",
         // Extended & brand-specific variants
-        cta: "bg-cta text-brand-950 border-0 hover:bg-sun-400 active:bg-sun-600 shadow-sm font-semibold",
+        cta: "bg-cta text-brand-950 border-0 hover:bg-sun-400 active:bg-sun-600 font-semibold",
         primary:
-          "bg-primary text-primary-foreground border-0 hover:bg-brand-900 active:bg-brand-950 shadow-xs font-semibold",
-        accent: "bg-cta text-brand-950 border-0 hover:bg-sun-400 shadow-xs font-semibold",
+          "bg-primary text-primary-foreground border-0 hover:bg-primary/90 active:bg-primary/80 font-semibold",
+        accent: "bg-cta text-brand-950 border-0 hover:bg-sun-400 font-semibold",
       },
       size: {
         default: "h-control-md gap-2 px-5 text-label rounded-control",

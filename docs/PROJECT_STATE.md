@@ -2224,6 +2224,10 @@ Entry format:
 ### 2026-11-27, Spell Master Colored Reliability Text Pills (`SpellMasterClient.tsx`)
 - Replaced emoji circles (`🟢`, `🟡`, `🔴`) on rule reliability indicators with semantic colored `Badge` text pills (`success` green for `High`, `warning` orange for `Medium`, `error` red for `Low`) across the legend, dropdown, rule title cards, right sidebar, and test feedback.
 
+### 2026-12-02, Tonal Surface System (No Border, No Shadow) Applied
+- Updated `src/app/globals.css` to the 8-level Tonal Surface Ladder (`--surface-page: #F4F1EA`, `--surface-card: #FFFFFF`, `--surface-sunken: #EEF6F0`, `--surface-tint-green: #E3F1E8`, `--surface-tint-accent: #FFF3DC`, `--surface-selected: #D7EEDF`, `--surface-locked: #F0EEE8`, `--surface-error: #FBE9E7` + dark mode equivalents `#0F1A14` → `#245038`), removed page radial gradients and card drop shadows (`--shadow-card: none`), and kept `.rainbow-border` frozen.
+- Updated `src/components/ui/card.tsx` (tonal `default`/`muted`/`action`/`selected`/`locked`/`completed`/`current` variants with zero borders/shadows), `src/components/ui/button-variants.ts` (tonal filled `secondary`, shadowless `default`/`cta`), `src/components/ui/input-variants.ts` (sunken fill + 2px bottom indicator on `filled`), `GuestLimitBanner.tsx` (borderless `bg-surface-tint-green`), `HeroBand.tsx` (solid `bg-primary`), `Sidebar.tsx` & `Header.tsx` (tone-stepped separation without borders), and `DailyPracticeClient.tsx` (level-2 sunken `Today's Plan Details` panel with level-1 card items).
+
 ### 2026-11-30, Audio Book Reader Responsive 36px Side Spacing (`AudioBookReaderClient.tsx`)
 - Replaced `max-w-reading mx-auto px-4 sm:px-6 md:px-8` on `/audiobooks/[id]` middle content container with `w-full px-4 sm:px-6 lg:px-9` (16px mobile, 24px tablet, 36px desktop) so the reader fills the available space cleanly without excessive side margins.
 
